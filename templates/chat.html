@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DataTutor - Your AI Learning Companion</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/chat.css') }}">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/loader.min.js"></script>
+</head>
+<body class="light">
+  
+  <h1>Welcome to <span>Prompt Path</span></h1>
+  <h2 class="subheading">Your personalized AI tutor for mastering data science, ML, and LLMs</h2>
+
+  <div class="chat-container hidden" id="chat-container"></div>
+
+  <div class="chat-box">
+    <div class="chat-controls">
+      <input type="text" id="chat-input" placeholder="Ask me anything about Python, ML models, LLMs, or career advice...">
+      <button id="send-btn" class="chat-button primary">➤</button>
+      <button id="clear-btn" class="chat-button danger">Clear</button>
+      <button onclick="openEditor()" class="chat-button">🧪 Try Code</button>
+    </div>
+
+    <div class="chat-actions">
+      <button class="preset">⚡ How can I make pandas faster using cuDF?</button>
+      <button class="preset">🧪 Can I run NumPy on the GPU using CuPy?</button>
+      <button class="preset">💻 Give me a mini coding challenge using cuDF</button>
+    </div>
+  </div>
+
+  <!-- Monaco Editor Modal -->
+  <div class="modal" id="editorModal">
+    <div class="modal-content">
+      <div id="editor" style="height: 400px;"></div>
+      <div class="modal-footer">
+        <button onclick="runCode()">▶ Run</button>
+        <button onclick="closeEditor()">✖ Close</button>
+      </div>
+    </div>
+  </div>
+
+  <p class="hidden" id="user-id">{{ id }}</p>
+  <script type="module" src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
